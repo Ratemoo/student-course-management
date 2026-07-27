@@ -1,9 +1,17 @@
 package ke.co.tracom.StudentCourseManagement.entity;
 
 import jakarta.persistence.*;
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
 
 @Entity
 @Table(name = "students")
+@Getter
+@Setter
+@AllArgsConstructor
+@NoArgsConstructor
 public class Student {
 
     @Id
@@ -14,48 +22,48 @@ public class Student {
     private String lastName;
     private String regNo;
 
-    public Student(){
-    }
-
-    public Student(Long id, String firstName, String lastName, String regNo){
-        this.id=id;
-        this.firstName=firstName;
-        this.lastName=lastName;
-        this.regNo=regNo;
-    }
-
-//    Getters
-    public Long getId(){
-        return id;
-    }
-
-    public String getFirstName(){
-        return firstName;
-    }
-
-    public String getLastName(){
-        return lastName;
-    }
-
-    public String getRegNo(){
-        return regNo;
-    }
-
-    // Setters
-    public void setId(Long id){
-        this.id=id;
-    }
-
-    public void setFirstName(String firstName){
-        this.firstName=firstName;
-    }
-
-    public void setLastName(String lastName){
-        this.lastName=lastName;
-    }
-
-    public void setRegNo(String regNo){
-        this.regNo=regNo;
-    }
+//    public Student(){
+//    }
+//
+//    public Student(Long id, String firstName, String lastName, String regNo){
+//        this.id=id;
+//        this.firstName=firstName;
+//        this.lastName=lastName;
+//        this.regNo=regNo;
+//    }
+//
+////    Getters
+//    public Long getId(){
+//        return id;
+//    }
+//
+//    public String getFirstName(){
+//        return firstName;
+//    }
+//
+//    public String getLastName(){
+//        return lastName;
+//    }
+//
+//    public String getRegNo(){
+//        return regNo;
+//    }
+//
+//    // Setters
+//    public void setId(Long id){
+//        this.id=id;
+//    }
+//
+//    public void setFirstName(String firstName){
+//        this.firstName=firstName;
+//    }
+//
+//    public void setLastName(String lastName){
+//        this.lastName=lastName;
+//    }
+//
+//    public void setRegNo(String regNo){
+//        this.regNo=regNo;
+//    }
 
 }
