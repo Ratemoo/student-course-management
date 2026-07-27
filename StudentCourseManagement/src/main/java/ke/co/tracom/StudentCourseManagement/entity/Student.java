@@ -1,11 +1,21 @@
 package ke.co.tracom.StudentCourseManagement.entity;
 
+import jakarta.persistence.*;
+
+@Entity
+@Table(name = "students")
 public class Student {
 
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
+
     private String firstName;
     private String lastName;
     private String regNo;
+
+    public Student(){
+    }
 
     public Student(Long id, String firstName, String lastName, String regNo){
         this.id=id;
