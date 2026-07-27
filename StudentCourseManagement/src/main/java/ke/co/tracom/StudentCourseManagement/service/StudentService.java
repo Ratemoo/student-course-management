@@ -1,6 +1,7 @@
 package ke.co.tracom.StudentCourseManagement.service;
 
 import ke.co.tracom.StudentCourseManagement.entity.Student;
+import ke.co.tracom.StudentCourseManagement.exception.ResourceNotFoundException;
 import ke.co.tracom.StudentCourseManagement.repository.StudentRepository;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
@@ -25,7 +26,7 @@ public class StudentService {
 
     public Student getStudent(@PathVariable Long id){
         return studentRepository.findById(id)
-                .orElseThrow(()-> new IllegalArgumentException("Student of id: " + id + "not found"));
+                .orElseThrow(()-> new ResourceNotFoundException("Student of id: " + id + "not found"));
     }
 
     public Student createStudent(@RequestBody Student student){
