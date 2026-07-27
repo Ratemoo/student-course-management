@@ -1,5 +1,6 @@
 package ke.co.tracom.StudentCourseManagement.controller;
 
+import jakarta.validation.Valid;
 import ke.co.tracom.StudentCourseManagement.entity.Student;
 import ke.co.tracom.StudentCourseManagement.service.StudentService;
 import org.springframework.http.ResponseEntity;
@@ -18,27 +19,32 @@ public class StudentController {
     }
 
     @GetMapping
-    public List<Student> getStudents(){
-        return studentService.getStudents();
+    public ResponseEntity<List<Student>> getStudents(){
+        List<Student> students= studentService.getStudents();
+        return ResponseEntity.ok(students);
     }
 
     @GetMapping("/{id}")
     public ResponseEntity<Student> getStudent(@PathVariable Long id){
-        return ResponseEntity.ok(studentService.getStudent(id));
+        Student student=studentService.getStudent(id);
+        return ResponseEntity.ok(student);
     }
 
     @PostMapping
-    public Student createStudent(@RequestBody Student student){
-        return studentService.createStudent(student);
+    public ResponseEntity<Student> createStudent(@Valid @RequestBody Student student ){
+        Student student1= studentService.createStudent(student);
+        return ResponseEntity.ok(student1);
     }
 
     @PutMapping("/{id}")
-    public Student updateStudent(@PathVariable Long id, @RequestBody Student student){
-        return studentService.updateStudent(id, student);
+    public ResponseEntity<Student> updateStudent(@PathVariable Long id, @RequestBody Student student){
+        Student student1=studentService.updateStudent(id, student);
+        return ResponseEntity.ok(student1);
     }
 
     @DeleteMapping("/{id")
-    public String deleteStudent(@PathVariable Long id){
-        return studentService.deleteStudent(id);
+    public ResponseEntity<String> deleteStudent(@PathVariable Long id){
+        String student= studentService.deleteStudent(id);
+        return ResponseEntity.ok(student);
     }
 }
