@@ -1,12 +1,12 @@
 package ke.co.tracom.StudentCourseManagement.entity;
 
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
+import jakarta.persistence.*;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 
+@Entity
+@Table(name = "instructors")
 public class Instructor {
 
     @Id
@@ -22,4 +22,39 @@ public class Instructor {
     @Email
     @NotBlank(message = "Email is required")
     private String email;
+
+    //getters
+    public Long getId(){
+        return id;
+    }
+
+    public String getFirstName(){
+        return firstName;
+    }
+
+    public String getLastName(){
+        return lastName;
+    }
+
+    public String getEmail(){
+        return email;
+    }
+
+//    Setters
+    public void setId(Long id){
+        this.id=id;
+    }
+
+    public void setFirstName(String firstName){
+        this.firstName=firstName;
+    }
+
+    public void setLastName(String lastName){
+        this.lastName=lastName;
+    }
+
+    public void setEmail(String email){
+        this.email=email;
+    }
 }
+
