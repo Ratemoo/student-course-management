@@ -1,7 +1,10 @@
 package ke.co.tracom.StudentCourseManagement.service;
 
+import ke.co.tracom.StudentCourseManagement.dto.StudentRequestDto;
+import ke.co.tracom.StudentCourseManagement.dto.StudentResponseDto;
 import ke.co.tracom.StudentCourseManagement.entity.Student;
 import ke.co.tracom.StudentCourseManagement.exception.ResourceNotFoundException;
+import ke.co.tracom.StudentCourseManagement.mapper.StudentMapper;
 import ke.co.tracom.StudentCourseManagement.repository.StudentRepository;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
@@ -20,26 +23,43 @@ public class StudentService {
         this.studentRepository=studentRepository;
     }
 
-    public List<Student> getStudents(){
-        return studentRepository.findAll();
+    public List<StudentResponseDto> getStudents(){
+        return studentRepository.findAll()
+                .stream()
+                .map(StudentMapper:: toResponseDto)
+                .toList();
     }
 
-    public Student getStudent(@PathVariable Long id){
-        return studentRepository.findById(id)
+    public StudentResponseDto getStudent(Long id){
+        Student student= studentRepository.findById(id)
                 .orElseThrow(()-> new ResourceNotFoundException("Student of id: " + id + "not found"));
+
+        return StudentMapper.toResponseDto(student);
     }
 
-    public Student createStudent(@RequestBody Student student){
-        return studentRepository.save(student);
+    public StudentResponseDto createStudent(StudentRequestDto dto) {
+
+        Student student = StudentMapper.toEntity(dto);
+
+        Student savedStudent = studentRepository.save(student);
+
+        return StudentMapper.toResponseDto(savedStudent);
     }
 
-    public Student updateStudent(@PathVariable Long id, @RequestBody Student student){
+    public StudentResponseDto updateStudent(Long id, StudentRequestDto dto){
+        Student student1= studentRepository.findById(id)
+                .orElseThrow(()->new ResourceNotFoundException("Student with id " + " not found"));
 
-        student.setId(id);
-        return studentRepository.save(student);
+        student1.setFirstName(dto.getFirstName());
+        student1.setLastName(dto.getLastName());
+        student1.setRegNo(dto.getRegNo());
+
+        Student updatedStudent= studentRepository.save(student1);
+
+        return StudentMapper.toResponseDto(updatedStudent);
     }
 
-    public String deleteStudent(@PathVariable Long id){
+    public String deleteStudent(Long id){
 
         studentRepository.deleteById(id);
         return "Student with id: " + id + " is deleted";
