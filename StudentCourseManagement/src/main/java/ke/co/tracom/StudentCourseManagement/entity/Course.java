@@ -19,6 +19,10 @@ public class Course {
     @NotBlank(message = "Credit hours is required")
     private int creditHrs;
 
+    @ManyToOne
+    @JoinColumn(name = "instructor_id")
+    private Instructor instructor;
+
 //    Getters
     public Long getId(){
         return id;
@@ -36,6 +40,10 @@ public class Course {
         return creditHrs;
     }
 
+    public Instructor getInstructor(){
+        return instructor;
+    }
+
 //    Setters
     public void setId(Long id){
         this.id=id;
@@ -51,5 +59,9 @@ public class Course {
 
     public void setCreditHrs(int creditHrs){
         this.creditHrs=creditHrs;
+    }
+
+    public void setInstructor(Instructor instructor){
+        this.instructor=instructor;
     }
 }

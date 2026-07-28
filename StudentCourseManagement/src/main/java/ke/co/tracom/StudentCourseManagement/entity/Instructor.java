@@ -5,6 +5,8 @@ import jakarta.validation.Valid;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 
+import java.util.List;
+
 @Entity
 @Table(name = "instructors")
 public class Instructor {
@@ -23,6 +25,9 @@ public class Instructor {
     @NotBlank(message = "Email is required")
     private String email;
 
+    @OneToMany(mappedBy = "instructor")
+    private List<Course> courses;
+
     //getters
     public Long getId(){
         return id;
@@ -40,6 +45,10 @@ public class Instructor {
         return email;
     }
 
+    public List<Course> getCourses(){
+        return courses;
+    }
+
 //    Setters
     public void setId(Long id){
         this.id=id;
@@ -55,6 +64,10 @@ public class Instructor {
 
     public void setEmail(String email){
         this.email=email;
+    }
+
+    public void setCourses(List<Course> courses){
+        this.courses=courses;
     }
 }
 
