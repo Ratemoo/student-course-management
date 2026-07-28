@@ -3,6 +3,9 @@ package ke.co.tracom.StudentCourseManagement.entity;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotBlank;
 
+import java.util.ArrayList;
+import java.util.List;
+
 @Entity
 @Table(name = "courses")
 public class Course {
@@ -22,6 +25,9 @@ public class Course {
     @ManyToOne
     @JoinColumn(name = "instructor_id")
     private Instructor instructor;
+
+    @ManyToMany(mappedBy = "courses")
+    public List<Student> students = new ArrayList<>();
 
 //    Getters
     public Long getId(){
@@ -44,6 +50,10 @@ public class Course {
         return instructor;
     }
 
+    public List<Student> getStudents(){
+        return students;
+    }
+
 //    Setters
     public void setId(Long id){
         this.id=id;
@@ -63,5 +73,9 @@ public class Course {
 
     public void setInstructor(Instructor instructor){
         this.instructor=instructor;
+    }
+
+    public void setStudents(List<Student> students){
+        this.students=students;
     }
 }
