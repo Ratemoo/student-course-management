@@ -9,7 +9,7 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 @RestController
-@RequestMapping("/v1/students")
+@RequestMapping("/students")
 public class StudentController {
 
     private final StudentService studentService;
@@ -42,7 +42,7 @@ public class StudentController {
         return ResponseEntity.ok(student1);
     }
 
-    @DeleteMapping("/{id")
+    @DeleteMapping("/{id}")
     public ResponseEntity<String> deleteStudent(@PathVariable Long id){
         String student= studentService.deleteStudent(id);
         return ResponseEntity.ok(student);
