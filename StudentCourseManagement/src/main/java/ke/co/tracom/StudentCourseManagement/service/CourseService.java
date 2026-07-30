@@ -8,6 +8,7 @@ import ke.co.tracom.StudentCourseManagement.exception.ResourceNotFoundException;
 import ke.co.tracom.StudentCourseManagement.mapper.CourseMapper;
 import ke.co.tracom.StudentCourseManagement.mapper.StudentMapper;
 import ke.co.tracom.StudentCourseManagement.repository.CourseRepository;
+import ke.co.tracom.StudentCourseManagement.repository.InstructorRepository;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
