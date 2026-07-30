@@ -1,7 +1,9 @@
 package ke.co.tracom.StudentCourseManagement.entity;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -19,8 +21,9 @@ public class Course {
     @NotBlank(message = "Course name is required")
     private String courseName;
 
-    @NotBlank(message = "Credit hours is required")
-    private int creditHrs;
+    @NotNull
+    @Min(1)
+    private Integer creditHours;
 
     @ManyToOne
     @JoinColumn(name = "instructor_id")
@@ -42,15 +45,15 @@ public class Course {
         return courseName;
     }
 
-    public int getCreditHrs(){
-        return creditHrs;
+    public int getCreditHours(){
+        return creditHours;
     }
 
     public Instructor getInstructor(){
         return instructor;
     }
 
-    public List<Enrollment> getStudents(){
+    public List<Enrollment> getEnrollments(){
         return enrollments;
     }
 
@@ -67,8 +70,8 @@ public class Course {
         this.courseName=courseName;
     }
 
-    public void setCreditHrs(int creditHrs){
-        this.creditHrs=creditHrs;
+    public void setCreditHrs(int creditHours){
+        this.creditHours=creditHours;
     }
 
     public void setInstructor(Instructor instructor){
