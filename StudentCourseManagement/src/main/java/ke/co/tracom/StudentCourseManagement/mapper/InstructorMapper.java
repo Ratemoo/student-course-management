@@ -17,7 +17,9 @@ public class InstructorMapper {
     }
 
     public static InstructorResponseDto toResponseDto(Instructor instructor){
-        InstructorResponseDto dto= new InstructorResponseDto();
+
+        InstructorResponseDto dto =
+                new InstructorResponseDto();
 
         dto.setId(instructor.getId());
         dto.setFirstName(instructor.getFirstName());
