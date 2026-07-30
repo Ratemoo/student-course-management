@@ -28,5 +28,7 @@ public class CourseMapper {
                 + " " +
                 course.getInstructor().getLastName());
 
+        return dto;
+
     }
 }
