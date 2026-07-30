@@ -26,8 +26,8 @@ public class Course {
     @JoinColumn(name = "instructor_id")
     private Instructor instructor;
 
-    @ManyToMany(mappedBy = "courses")
-    public List<Student> students = new ArrayList<>();
+    @OneToMany(mappedBy = "course")
+    private List<Enrollment> enrollments = new ArrayList<>();
 
 //    Getters
     public Long getId(){
@@ -50,8 +50,8 @@ public class Course {
         return instructor;
     }
 
-    public List<Student> getStudents(){
-        return students;
+    public List<Enrollment> getStudents(){
+        return enrollments;
     }
 
 //    Setters
@@ -75,7 +75,7 @@ public class Course {
         this.instructor=instructor;
     }
 
-    public void setStudents(List<Student> students){
-        this.students=students;
+    public void setEnrollments(List<Enrollment> enrollments){
+        this.enrollments=enrollments;
     }
 }

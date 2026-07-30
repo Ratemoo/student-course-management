@@ -28,13 +28,8 @@ public class Student {
     private String lastName;
     @NotBlank(message = "Registration number name is required")
     private String regNo;
-    @ManyToMany
-    @JoinTable(
-            name = "student_courses",
-            joinColumns = @JoinColumn(name = "student_id"),
-            inverseJoinColumns= @JoinColumn(name = "course_id")
-    )
-    private List<Course> courses = new ArrayList<>();
+    @OneToMany(mappedBy = "student")
+    private List<Enrollment> enrollments=new ArrayList<>();
 
 //    public Student(){
 //    }
