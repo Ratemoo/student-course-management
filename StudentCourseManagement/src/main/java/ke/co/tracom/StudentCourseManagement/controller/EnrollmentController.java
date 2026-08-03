@@ -55,4 +55,9 @@ public class EnrollmentController {
 
         return ResponseEntity.ok(response);
     }
+
+    @GetMapping("/{search}")
+    public ResponseEntity<List<EnrollmentResponseDto>> searchBySemester(@RequestParam String semester){
+        return ResponseEntity.ok(enrollmentService.searchBySemester(semester));
+    }
 }

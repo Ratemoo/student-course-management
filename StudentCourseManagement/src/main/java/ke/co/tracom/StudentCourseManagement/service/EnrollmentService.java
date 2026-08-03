@@ -101,4 +101,11 @@ public class EnrollmentService {
         return "Enrollment deleted successfully";
     }
 
+    public List<EnrollmentResponseDto> searchBySemester(String semester){
+        return enrollmentRepository.findBySemester(semester)
+                .stream()
+                .map(EnrollmentMapper::toResponseDto)
+                .toList();
+    }
+
 }
