@@ -1,10 +1,18 @@
 package ke.co.tracom.StudentCourseManagement.dto;
 
+import io.swagger.v3.oas.annotations.media.Schema;
+
+@Schema(description = "Course response")
 public class CourseResponseDto {
+    @Schema(description = "Course id", example = "1")
     private Long id;
+    @Schema(description = "Course code", example = "CCE-123")
     private String courseCode;
+    @Schema(description = "Course Name", example="Database Systems")
     private String courseName;
+    @Schema(description = "Credit hours", example="2")
     private Integer creditHours;
+    @Schema(description = "Instructor's name", example = "John Doe")
     private String instructorName;
 
 //    Getters

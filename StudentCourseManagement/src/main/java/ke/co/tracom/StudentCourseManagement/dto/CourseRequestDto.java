@@ -1,9 +1,11 @@
 package ke.co.tracom.StudentCourseManagement.dto;
 
+import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.persistence.Id;
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
+
 
 public class CourseRequestDto {
     @NotBlank(message = "Course code is required")

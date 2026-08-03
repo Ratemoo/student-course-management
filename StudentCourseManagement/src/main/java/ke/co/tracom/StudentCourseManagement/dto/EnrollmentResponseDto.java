@@ -1,13 +1,22 @@
 package ke.co.tracom.StudentCourseManagement.dto;
 
-public class EnrollmentResponseDto {
-    private Long id;
+import io.swagger.v3.oas.annotations.media.Schema;
 
+@Schema(description = "Enrollment Response")
+public class EnrollmentResponseDto {
+    @Schema(description = "Enrollment id", example = "1")
+    private Long id;
+    @Schema(description = "Student Name", example = "Brian Ratemo")
     private String studentName;
+    @Schema(description = "Course Code", example = "CCE-123")
     private String courseCode;
+    @Schema(description = "Course name", example = "Database System")
     private String courseName;
+    @Schema(description = "Semester", example = "2")
     private String semester;
+    @Schema(description = "Academic Year", example = "2025/2026")
     private String academicYear;
+    @Schema(description = "Grade", example = "A")
     private String grade;
 
 //    Getters

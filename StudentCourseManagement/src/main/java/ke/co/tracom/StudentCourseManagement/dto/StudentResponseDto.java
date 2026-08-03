@@ -1,10 +1,17 @@
 package ke.co.tracom.StudentCourseManagement.dto;
 
+import io.swagger.v3.oas.annotations.media.Schema;
+
+@Schema(description = "Student Response")
 public class StudentResponseDto {
 
+    @Schema(description = "Student id", example = "1")
     private Long id;
+    @Schema(description = "Student's first name", example = "Susan")
     private String firstName;
+    @Schema(description = "Student's last name", example = "Adhiambo")
     private String lastName;
+    @Schema(description = "Student's Registration Number", example = "CIT-221-112")
     private String regNo;
 
 //    Getters
