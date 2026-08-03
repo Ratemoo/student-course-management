@@ -1,6 +1,7 @@
 package ke.co.tracom.StudentCourseManagement.controller;
 
 import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.Parameter;
 import jakarta.validation.Valid;
 import ke.co.tracom.StudentCourseManagement.dto.StudentRequestDto;
 import ke.co.tracom.StudentCourseManagement.dto.StudentResponseDto;
@@ -33,14 +34,16 @@ public class StudentController {
 
     @Operation(summary = "Retrieve a student by their id")
     @GetMapping("/{id}")
-    public ResponseEntity<StudentResponseDto> getStudent(@PathVariable Long id){
+    public ResponseEntity<StudentResponseDto> getStudent(@Parameter(description = "Student id")
+                                                             @PathVariable Long id){
         StudentResponseDto student=studentService.getStudent(id);
         return ResponseEntity.ok(student);
     }
 
     @Operation(summary = "Create a new student")
     @PostMapping
-    public ResponseEntity<StudentResponseDto> createStudent(@Valid @RequestBody StudentRequestDto dto ){
+    public ResponseEntity<StudentResponseDto> createStudent(@Valid @Parameter(description = "Student details")
+                                                                @RequestBody StudentRequestDto dto ){
         StudentResponseDto response= studentService.createStudent(dto);
         return ResponseEntity.status(HttpStatus.CREATED)
                 .body(response);
@@ -48,20 +51,23 @@ public class StudentController {
 
     @Operation(summary = "Update a student by their id")
     @PutMapping("/{id}")
-    public ResponseEntity<StudentResponseDto> updateStudent(@PathVariable Long id, @RequestBody StudentRequestDto dto){
+    public ResponseEntity<StudentResponseDto> updateStudent(@Parameter(description = "Student id and updated details")
+                                                                @PathVariable Long id, @RequestBody StudentRequestDto dto){
         StudentResponseDto student1=studentService.updateStudent(id, dto);
         return ResponseEntity.ok(student1);
     }
 
     @Operation(summary = "Delete a student by their id")
     @DeleteMapping("/{id}")
-    public ResponseEntity<String> deleteStudent(@PathVariable Long id){
+    public ResponseEntity<String> deleteStudent(@Parameter(description = "Student id")
+                                                    @PathVariable Long id){
         return ResponseEntity.ok(studentService.deleteStudent(id));
     }
 
     @Operation(summary = "Search a student by their first or last name")
     @GetMapping("/search")
-    public ResponseEntity<List<StudentResponseDto>> searchStudents(@RequestParam String name, Pageable pageable){
+    public ResponseEntity<List<StudentResponseDto>> searchStudents(@Parameter(description = "Student's name")
+                                                                       @RequestParam String name, Pageable pageable){
         return ResponseEntity.ok(studentService.searchstudents(name, pageable));
     }
 }

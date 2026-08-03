@@ -1,6 +1,7 @@
 package ke.co.tracom.StudentCourseManagement.controller;
 
 import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.Parameter;
 import jakarta.validation.Valid;
 import ke.co.tracom.StudentCourseManagement.dto.CourseRequestDto;
 import ke.co.tracom.StudentCourseManagement.dto.CourseResponseDto;
@@ -32,14 +33,16 @@ public class CourseController {
 
     @Operation(summary = "Retrieve course by id")
     @GetMapping("/{id}")
-    public ResponseEntity<CourseResponseDto> getCourseById(@PathVariable Long id){
+    public ResponseEntity<CourseResponseDto> getCourseById(@Parameter(description = "Course id")
+                                                               @PathVariable Long id){
         CourseResponseDto course= courseService.getCourseById(id);
         return ResponseEntity.ok(course);
     }
 
     @Operation(summary = "Create new course")
     @PostMapping
-    public ResponseEntity<CourseResponseDto> createCourse(@Valid @RequestBody CourseRequestDto dto){
+    public ResponseEntity<CourseResponseDto> createCourse(@Parameter(description = "Course details")
+                                                              @Valid @RequestBody CourseRequestDto dto){
         CourseResponseDto createdCourse= courseService.createCourse(dto);
         return ResponseEntity.status(HttpStatus.CREATED)
                 .body(createdCourse);
@@ -47,20 +50,23 @@ public class CourseController {
 
     @Operation(summary = "Update a course by its id")
     @PutMapping("/{id}")
-    public ResponseEntity<CourseResponseDto> updateCourse(@Valid @PathVariable Long id, @RequestBody CourseRequestDto dto){
+    public ResponseEntity<CourseResponseDto> updateCourse(@Parameter(description = "Course id and details")
+                                                              @Valid @PathVariable Long id, @RequestBody CourseRequestDto dto){
         CourseResponseDto updatedCourse = courseService.updateCourse(id, dto);
         return ResponseEntity.ok(updatedCourse);
     }
 
     @Operation(summary = "Delete a course by its id")
     @DeleteMapping("/{id}")
-    public ResponseEntity<String> deleteCourse(@PathVariable Long id){
+    public ResponseEntity<String> deleteCourse(@Parameter(description = "Course id")
+                                                   @PathVariable Long id){
         return ResponseEntity.ok(courseService.deleteCourse(id));
     }
 
     @Operation(summary = "Search course by its name or code")
     @GetMapping("/search")
-    public ResponseEntity<List<CourseResponseDto>> searchCourses(@RequestParam String name, Pageable pageable){
+    public ResponseEntity<List<CourseResponseDto>> searchCourses(@Parameter(description = "Course name or code")
+                                                                     @RequestParam String name, Pageable pageable){
         return ResponseEntity.ok(courseService.searchCourses(name, pageable));
     }
 

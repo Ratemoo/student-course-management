@@ -1,6 +1,7 @@
 package ke.co.tracom.StudentCourseManagement.controller;
 
 import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.Parameter;
 import jakarta.validation.Valid;
 import ke.co.tracom.StudentCourseManagement.dto.EnrollmentRequestDto;
 import ke.co.tracom.StudentCourseManagement.dto.EnrollmentResponseDto;
@@ -33,14 +34,16 @@ public class EnrollmentController {
 
     @Operation(summary = "Retrieve enrollment by its id")
     @GetMapping("/{id}")
-    public ResponseEntity<EnrollmentResponseDto> getEnrollmentById(@PathVariable Long id){
+    public ResponseEntity<EnrollmentResponseDto> getEnrollmentById(@Parameter(description = "Enrollment's id")
+                                                                       @PathVariable Long id){
         EnrollmentResponseDto enrollment= enrollmentService.getEnrollmentById(id);
         return ResponseEntity.ok(enrollment);
     }
 
     @Operation(summary = "Create a new enrollment")
     @PostMapping
-    public ResponseEntity<EnrollmentResponseDto> createEnrollment(@Valid @RequestBody EnrollmentRequestDto dto){
+    public ResponseEntity<EnrollmentResponseDto> createEnrollment(@Parameter(description = "Enrollment details")
+                                                                      @Valid @RequestBody EnrollmentRequestDto dto){
         EnrollmentResponseDto response = enrollmentService.createEnrollment(dto);
         return ResponseEntity.status(HttpStatus.CREATED)
                 .body(response);
@@ -48,7 +51,8 @@ public class EnrollmentController {
 
     @Operation(summary = "Update enrollment by its id")
     @PutMapping("/{id}")
-    public ResponseEntity<EnrollmentResponseDto> updateEnrollment(@Valid @PathVariable Long id, @RequestBody EnrollmentRequestDto dto){
+    public ResponseEntity<EnrollmentResponseDto> updateEnrollment(@Parameter(description = "Enrollment id and details")
+                                                                      @Valid @PathVariable Long id, @RequestBody EnrollmentRequestDto dto){
         EnrollmentResponseDto updatedEnrollment= enrollmentService.updateEnrollment(id, dto);
 
         return ResponseEntity.ok(updatedEnrollment);
@@ -56,7 +60,8 @@ public class EnrollmentController {
 
     @Operation(summary = "Delete enrollment by its id")
     @DeleteMapping("/{id}")
-    public ResponseEntity<String> deleteEnrollment(@PathVariable Long id){
+    public ResponseEntity<String> deleteEnrollment(@Parameter(description = "Enrollment id")
+                                                       @PathVariable Long id){
         String response= enrollmentService.deleteEnrollment(id);
 
         return ResponseEntity.ok(response);
@@ -64,7 +69,8 @@ public class EnrollmentController {
 
     @Operation(summary = "Search enrollment by semester")
     @GetMapping("/{search}")
-    public ResponseEntity<List<EnrollmentResponseDto>> searchBySemester(@RequestParam String semester, Pageable pageable){
+    public ResponseEntity<List<EnrollmentResponseDto>> searchBySemester(@Parameter(description = "Semester")
+                                                                            @RequestParam String semester, Pageable pageable){
         return ResponseEntity.ok(enrollmentService.searchBySemester(semester, pageable));
     }
 }
