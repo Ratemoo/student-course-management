@@ -54,7 +54,7 @@ public class StudentController {
     }
 
     @GetMapping("/search")
-    public ResponseEntity<List<StudentResponseDto>> searchStudents(@RequestParam String name){
-        return ResponseEntity.ok(studentService.searchstudents(name));
+    public ResponseEntity<List<StudentResponseDto>> searchStudents(@RequestParam String name, Pageable pageable){
+        return ResponseEntity.ok(studentService.searchstudents(name, pageable));
     }
 }

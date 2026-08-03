@@ -74,8 +74,8 @@ public class CourseService {
         return "Course deleted successfully";
     }
 
-    public List<CourseResponseDto> searchCourses(String name){
-        return courseRepository.findByCourseCodeContainingIgnoreCaseOrCourseNameContainingIgnoreCase(name, name)
+    public List<CourseResponseDto> searchCourses(String name, Pageable pageable){
+        return courseRepository.findByCourseCodeContainingIgnoreCaseOrCourseNameContainingIgnoreCase(name, name, pageable)
                 .stream()
                 .map(CourseMapper::toResponseDto)
                 .toList();

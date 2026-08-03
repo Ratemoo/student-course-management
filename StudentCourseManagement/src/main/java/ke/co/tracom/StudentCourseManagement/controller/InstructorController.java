@@ -46,7 +46,7 @@ public class InstructorController {
     }
 
     @GetMapping("/{search}")
-    public ResponseEntity<List<InstructorResponseDto>> searchInstructors(@RequestParam String name){
-        return ResponseEntity.ok(instructorService.searchInstructors(name));
+    public ResponseEntity<List<InstructorResponseDto>> searchInstructors(@RequestParam String name, Pageable pageable){
+        return ResponseEntity.ok(instructorService.searchInstructors(name, pageable));
     }
 }

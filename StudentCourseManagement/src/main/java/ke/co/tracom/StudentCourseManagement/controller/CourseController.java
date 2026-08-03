@@ -53,8 +53,8 @@ public class CourseController {
     }
 
     @GetMapping("/search")
-    public ResponseEntity<List<CourseResponseDto>> searchCourses(@RequestParam String name){
-        return ResponseEntity.ok(courseService.searchCourses(name));
+    public ResponseEntity<List<CourseResponseDto>> searchCourses(@RequestParam String name, Pageable pageable){
+        return ResponseEntity.ok(courseService.searchCourses(name, pageable));
     }
 
 }

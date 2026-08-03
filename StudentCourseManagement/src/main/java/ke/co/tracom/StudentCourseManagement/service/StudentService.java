@@ -65,8 +65,8 @@ public class StudentService {
         return "Student with id: " + id + " is deleted";
     }
 
-    public List<StudentResponseDto> searchstudents(String name){
-        return studentRepository.findByFirstNameContainingIgnoreCaseOrLastNameContainingIgnoreCase(name,name)
+    public List<StudentResponseDto> searchstudents(String name, Pageable pageable){
+        return studentRepository.findByFirstNameContainingIgnoreCaseOrLastNameContainingIgnoreCase(name,name, pageable)
                 .stream()
                 .map(StudentMapper::toResponseDto)
                 .toList();

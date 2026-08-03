@@ -101,8 +101,8 @@ public class EnrollmentService {
         return "Enrollment deleted successfully";
     }
 
-    public List<EnrollmentResponseDto> searchBySemester(String semester){
-        return enrollmentRepository.findBySemester(semester)
+    public List<EnrollmentResponseDto> searchBySemester(String semester, Pageable pageable){
+        return enrollmentRepository.findBySemester(semester, pageable)
                 .stream()
                 .map(EnrollmentMapper::toResponseDto)
                 .toList();

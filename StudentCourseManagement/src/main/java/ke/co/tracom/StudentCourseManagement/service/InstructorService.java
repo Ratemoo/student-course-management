@@ -68,8 +68,8 @@ public class InstructorService {
         return "Instructor deleted successfully";
     }
 
-    public List<InstructorResponseDto> searchInstructors(String name){
-        return instructorRepository.findByFirstNameContainingIgnoreCaseOrLastNameContainingIgnoreCase(name, name)
+    public List<InstructorResponseDto> searchInstructors(String name, Pageable pageable){
+        return instructorRepository.findByFirstNameContainingIgnoreCaseOrLastNameContainingIgnoreCase(name, name, pageable)
                 .stream()
                 .map(InstructorMapper::toResponseDto)
                 .toList();
