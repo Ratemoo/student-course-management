@@ -73,4 +73,11 @@ public class CourseService {
         courseRepository.deleteById(id);
         return "Course deleted successfully";
     }
+
+    public List<CourseResponseDto> searchCourses(String name){
+        return courseRepository.findByCourseCodeContainingIgnoreCaseOrCourseNameContainingIgnoreCase(name, name)
+                .stream()
+                .map(CourseMapper::toResponseDto)
+                .toList();
+    }
 }

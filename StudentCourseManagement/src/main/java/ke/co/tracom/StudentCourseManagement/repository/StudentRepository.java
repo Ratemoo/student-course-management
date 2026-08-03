@@ -9,12 +9,12 @@ import java.util.List;
 @Repository
 public interface StudentRepository extends JpaRepository<Student,Long> {
 
-    List<Student> findByFirstNameContainingIgnoreCase(String firstName);
-    List<Student> findByLastNameContainingIgnoreCase(String lastName);
-    List<Student> findByRegNoContainingIgnoreCase(String regNo);
+//    List<Student> findByFirstNameContainingIgnoreCase(String firstName);
+//    List<Student> findByLastNameContainingIgnoreCase(String lastName);
+//    List<Student> findByRegNoContainingIgnoreCase(String regNo);
     List<Student> findByFirstNameContainingIgnoreCaseOrLastNameContainingIgnoreCase(
             String firstName,
             String lastName
     );
-    
+
 }

@@ -52,4 +52,9 @@ public class CourseController {
         return ResponseEntity.ok(courseService.deleteCourse(id));
     }
 
+    @GetMapping("/search")
+    public ResponseEntity<List<CourseResponseDto>> searchCourses(@RequestParam String name){
+        return ResponseEntity.ok(courseService.searchCourses(name));
+    }
+
 }
