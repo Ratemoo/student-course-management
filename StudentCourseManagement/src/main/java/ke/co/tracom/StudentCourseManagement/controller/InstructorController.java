@@ -44,4 +44,9 @@ public class InstructorController {
     public ResponseEntity<String> deleteInstructor(@PathVariable Long id){
         return ResponseEntity.ok(instructorService.deleteInstructor(id));
     }
+
+    @GetMapping("/{search}")
+    public ResponseEntity<List<InstructorResponseDto>> searchInstructors(@RequestParam String name){
+        return ResponseEntity.ok(instructorService.searchInstructors(name));
+    }
 }

@@ -67,4 +67,11 @@ public class InstructorService {
 
         return "Instructor deleted successfully";
     }
+
+    public List<InstructorResponseDto> searchInstructors(String name){
+        return instructorRepository.findByFirstNameContainingIgnoreCaseOrLastNameContainingIgnoreCase(name, name)
+                .stream()
+                .map(InstructorMapper::toResponseDto)
+                .toList();
+    }
 }
