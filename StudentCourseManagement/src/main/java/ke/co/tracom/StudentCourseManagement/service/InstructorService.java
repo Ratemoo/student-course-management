@@ -7,6 +7,8 @@ import ke.co.tracom.StudentCourseManagement.entity.Instructor;
 import ke.co.tracom.StudentCourseManagement.exception.ResourceNotFoundException;
 import ke.co.tracom.StudentCourseManagement.mapper.InstructorMapper;
 import ke.co.tracom.StudentCourseManagement.repository.InstructorRepository;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -20,11 +22,11 @@ public class InstructorService {
         this.instructorRepository = instructorRepository;
     }
 
-    public List<InstructorResponseDto> getInstructors() {
-        return instructorRepository.findAll()
-                .stream()
-                .map(InstructorMapper::toResponseDto)
-                .toList();
+    public Page<InstructorResponseDto> getInstructors(Pageable pageable) {
+        return instructorRepository
+                .findAll(pageable)
+                .map(InstructorMapper::toResponseDto);
+
     }
 
     public InstructorResponseDto getInstructorById(Long id) {

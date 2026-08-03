@@ -6,6 +6,8 @@ import ke.co.tracom.StudentCourseManagement.entity.Student;
 import ke.co.tracom.StudentCourseManagement.exception.ResourceNotFoundException;
 import ke.co.tracom.StudentCourseManagement.mapper.StudentMapper;
 import ke.co.tracom.StudentCourseManagement.repository.StudentRepository;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -23,11 +25,9 @@ public class StudentService {
         this.studentRepository=studentRepository;
     }
 
-    public List<StudentResponseDto> getStudents(){
-        return studentRepository.findAll()
-                .stream()
-                .map(StudentMapper:: toResponseDto)
-                .toList();
+    public Page<StudentResponseDto> getStudents(Pageable pageable){
+        return studentRepository.findAll(pageable)
+                .map(StudentMapper:: toResponseDto);
     }
 
     public StudentResponseDto getStudent(Long id){
@@ -63,5 +63,12 @@ public class StudentService {
 
         studentRepository.deleteById(id);
         return "Student with id: " + id + " is deleted";
+    }
+
+    public List<StudentResponseDto> searchstudents(String name){
+        return studentRepository.findByFirstNameContainingIgnoreCaseOrLastNameContainingIgnoreCase(name,name)
+                .stream()
+                .map(StudentMapper::toResponseDto)
+                .toList();
     }
 }

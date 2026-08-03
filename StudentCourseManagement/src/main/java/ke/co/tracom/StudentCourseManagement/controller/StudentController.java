@@ -5,6 +5,8 @@ import ke.co.tracom.StudentCourseManagement.dto.StudentRequestDto;
 import ke.co.tracom.StudentCourseManagement.dto.StudentResponseDto;
 import ke.co.tracom.StudentCourseManagement.entity.Student;
 import ke.co.tracom.StudentCourseManagement.service.StudentService;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -22,8 +24,8 @@ public class StudentController {
     }
 
     @GetMapping
-    public ResponseEntity<List<StudentResponseDto>> getStudents(){
-        List<StudentResponseDto> students= studentService.getStudents();
+    public ResponseEntity<Page<StudentResponseDto>> getStudents(Pageable pageable){
+        Page<StudentResponseDto> students= studentService.getStudents(pageable);
         return ResponseEntity.ok(students);
     }
 
@@ -49,5 +51,10 @@ public class StudentController {
     @DeleteMapping("/{id}")
     public ResponseEntity<String> deleteStudent(@PathVariable Long id){
         return ResponseEntity.ok(studentService.deleteStudent(id));
+    }
+
+    @GetMapping("/search")
+    public ResponseEntity<List<StudentResponseDto>> searchStudents(@RequestParam String name){
+        return ResponseEntity.ok(studentService.searchstudents(name));
     }
 }

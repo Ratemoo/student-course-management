@@ -3,6 +3,8 @@ package ke.co.tracom.StudentCourseManagement.controller;
 import ke.co.tracom.StudentCourseManagement.dto.InstructorRequestDto;
 import ke.co.tracom.StudentCourseManagement.dto.InstructorResponseDto;
 import ke.co.tracom.StudentCourseManagement.service.InstructorService;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -18,12 +20,12 @@ public class InstructorController {
         this.instructorService=instructorService;
     }
     @GetMapping
-    public ResponseEntity<List<InstructorResponseDto>> getStudents(){
-        List<InstructorResponseDto> instructors= instructorService.getInstructors();
+    public ResponseEntity<Page<InstructorResponseDto>> getInstructors(Pageable pageable){
+        Page<InstructorResponseDto> instructors= instructorService.getInstructors(pageable);
         return ResponseEntity.ok(instructors);
     }
     @GetMapping("/{id}")
-    public ResponseEntity<InstructorResponseDto> getStudentById(@PathVariable Long id){
+    public ResponseEntity<InstructorResponseDto> getInstructorById(@PathVariable Long id){
         InstructorResponseDto instructor=instructorService.getInstructorById(id);
         return ResponseEntity.ok(instructor);
     }

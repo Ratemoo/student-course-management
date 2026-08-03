@@ -9,6 +9,8 @@ import ke.co.tracom.StudentCourseManagement.mapper.CourseMapper;
 import ke.co.tracom.StudentCourseManagement.mapper.StudentMapper;
 import ke.co.tracom.StudentCourseManagement.repository.CourseRepository;
 import ke.co.tracom.StudentCourseManagement.repository.InstructorRepository;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -18,7 +20,7 @@ public class CourseService {
     private  final CourseRepository courseRepository;
     private final InstructorRepository instructorRepository;
 
-    public CourseRepository(CourseRepository courseRepository, InstructorRepository instructorRepository){
+    public CourseService(CourseRepository courseRepository, InstructorRepository instructorRepository){
         this.courseRepository=courseRepository;
         this.instructorRepository=instructorRepository;
     }
@@ -39,11 +41,9 @@ public class CourseService {
         return CourseMapper.toResponseDto(savedCourse);
     }
 
-    public List<CourseResponseDto> getAllCourses(){
-        return courseRepository.findAll()
-                .stream()
-                .map(CourseMapper::toResponseDto)
-                .toList();
+    public Page<CourseResponseDto> getAllCourses(Pageable pageable){
+        return courseRepository.findAll(pageable)
+                .map(CourseMapper::toResponseDto);
     }
 
     public CourseResponseDto getCourseById(Long id){

@@ -4,6 +4,8 @@ import jakarta.validation.Valid;
 import ke.co.tracom.StudentCourseManagement.dto.EnrollmentRequestDto;
 import ke.co.tracom.StudentCourseManagement.dto.EnrollmentResponseDto;
 import ke.co.tracom.StudentCourseManagement.service.EnrollmentService;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpEntity;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -22,8 +24,8 @@ public class EnrollmentController {
     }
 
     @GetMapping
-    public ResponseEntity<List<EnrollmentResponseDto>> getEnrollments(){
-        List<EnrollmentResponseDto> enrollments = enrollmentService.getEnrollments();
+    public ResponseEntity<Page<EnrollmentResponseDto>> getEnrollments(Pageable pageable){
+        Page<EnrollmentResponseDto> enrollments = enrollmentService.getEnrollments(pageable);
         return ResponseEntity.ok(enrollments);
     }
 

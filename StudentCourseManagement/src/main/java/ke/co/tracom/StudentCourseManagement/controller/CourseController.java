@@ -5,6 +5,8 @@ import ke.co.tracom.StudentCourseManagement.dto.CourseRequestDto;
 import ke.co.tracom.StudentCourseManagement.dto.CourseResponseDto;
 import ke.co.tracom.StudentCourseManagement.dto.StudentResponseDto;
 import ke.co.tracom.StudentCourseManagement.service.CourseService;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -21,8 +23,8 @@ public class CourseController {
     }
 
     @GetMapping
-    public ResponseEntity<List<CourseResponseDto>> getCourses(){
-        List<CourseResponseDto> courses= courseService.getAllCourses();
+    public ResponseEntity<Page<CourseResponseDto>> getCourses(Pageable pageable){
+        Page<CourseResponseDto> courses= courseService.getAllCourses(pageable);
         return ResponseEntity.ok(courses);
     }
 

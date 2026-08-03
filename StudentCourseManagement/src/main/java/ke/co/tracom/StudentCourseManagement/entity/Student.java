@@ -14,8 +14,6 @@ import java.util.List;
 @Table(name = "students")
 @Getter
 @Setter
-@AllArgsConstructor
-@NoArgsConstructor
 public class Student {
 
     @Id
@@ -31,48 +29,48 @@ public class Student {
     @OneToMany(mappedBy = "student")
     private List<Enrollment> enrollments=new ArrayList<>();
 
-//    public Student(){
-//    }
-//
-//    public Student(Long id, String firstName, String lastName, String regNo){
-//        this.id=id;
-//        this.firstName=firstName;
-//        this.lastName=lastName;
-//        this.regNo=regNo;
-//    }
-//
-////    Getters
-//    public Long getId(){
-//        return id;
-//    }
-//
-//    public String getFirstName(){
-//        return firstName;
-//    }
-//
-//    public String getLastName(){
-//        return lastName;
-//    }
-//
-//    public String getRegNo(){
-//        return regNo;
-//    }
-//
-//    // Setters
-//    public void setId(Long id){
-//        this.id=id;
-//    }
-//
-//    public void setFirstName(String firstName){
-//        this.firstName=firstName;
-//    }
-//
-//    public void setLastName(String lastName){
-//        this.lastName=lastName;
-//    }
-//
-//    public void setRegNo(String regNo){
-//        this.regNo=regNo;
-//    }
+    public Student(){
+    }
+
+    public Student(Long id, String firstName, String lastName, String regNo){
+        this.id=id;
+        this.firstName=firstName;
+        this.lastName=lastName;
+        this.regNo=regNo;
+    }
+
+//    Getters
+    public Long getId(){
+        return id;
+    }
+
+    public String getFirstName(){
+        return firstName;
+    }
+
+    public String getLastName(){
+        return lastName;
+    }
+
+    public String getRegNo(){
+        return regNo;
+    }
+
+    // Setters
+    public void setId(Long id){
+        this.id=id;
+    }
+
+    public void setFirstName(String firstName){
+        this.firstName=firstName;
+    }
+
+    public void setLastName(String lastName){
+        this.lastName=lastName;
+    }
+
+    public void setRegNo(String regNo){
+        this.regNo=regNo;
+    }
 
 }

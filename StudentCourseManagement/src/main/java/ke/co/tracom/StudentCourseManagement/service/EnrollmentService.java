@@ -10,9 +10,13 @@ import ke.co.tracom.StudentCourseManagement.mapper.EnrollmentMapper;
 import ke.co.tracom.StudentCourseManagement.repository.CourseRepository;
 import ke.co.tracom.StudentCourseManagement.repository.EnrollmentRepository;
 import ke.co.tracom.StudentCourseManagement.repository.StudentRepository;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.stereotype.Service;
 
 import java.util.List;
 
+@Service
 public class EnrollmentService {
     private final EnrollmentRepository enrollmentRepository;
     private final CourseRepository courseRepository;
@@ -54,11 +58,10 @@ public class EnrollmentService {
         return EnrollmentMapper.toResponseDto(savedEnrollment);
     }
 
-    public List<EnrollmentResponseDto> getEnrollments(){
-        return enrollmentRepository.findAll()
-                .stream()
-                .map(EnrollmentMapper::toResponseDto)
-                .toList();
+    public Page<EnrollmentResponseDto> getEnrollments(Pageable pageable){
+        return enrollmentRepository.findAll(pageable)
+                .map(EnrollmentMapper::toResponseDto);
+
     }
 
     public EnrollmentResponseDto getEnrollmentById(Long id){
