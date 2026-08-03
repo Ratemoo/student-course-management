@@ -1,5 +1,6 @@
 package ke.co.tracom.StudentCourseManagement.controller;
 
+import io.swagger.v3.oas.annotations.Operation;
 import jakarta.validation.Valid;
 import ke.co.tracom.StudentCourseManagement.dto.EnrollmentRequestDto;
 import ke.co.tracom.StudentCourseManagement.dto.EnrollmentResponseDto;
@@ -23,18 +24,21 @@ public class EnrollmentController {
         this.enrollmentService = enrollmentService;
     }
 
+    @Operation(summary = "Retrieve all enrollments")
     @GetMapping
     public ResponseEntity<Page<EnrollmentResponseDto>> getEnrollments(Pageable pageable){
         Page<EnrollmentResponseDto> enrollments = enrollmentService.getEnrollments(pageable);
         return ResponseEntity.ok(enrollments);
     }
 
+    @Operation(summary = "Retrieve enrollment by its id")
     @GetMapping("/{id}")
     public ResponseEntity<EnrollmentResponseDto> getEnrollmentById(@PathVariable Long id){
         EnrollmentResponseDto enrollment= enrollmentService.getEnrollmentById(id);
         return ResponseEntity.ok(enrollment);
     }
 
+    @Operation(summary = "Create a new enrollment")
     @PostMapping
     public ResponseEntity<EnrollmentResponseDto> createEnrollment(@Valid @RequestBody EnrollmentRequestDto dto){
         EnrollmentResponseDto response = enrollmentService.createEnrollment(dto);
@@ -42,6 +46,7 @@ public class EnrollmentController {
                 .body(response);
     }
 
+    @Operation(summary = "Update enrollment by its id")
     @PutMapping("/{id}")
     public ResponseEntity<EnrollmentResponseDto> updateEnrollment(@Valid @PathVariable Long id, @RequestBody EnrollmentRequestDto dto){
         EnrollmentResponseDto updatedEnrollment= enrollmentService.updateEnrollment(id, dto);
@@ -49,6 +54,7 @@ public class EnrollmentController {
         return ResponseEntity.ok(updatedEnrollment);
     }
 
+    @Operation(summary = "Delete enrollment by its id")
     @DeleteMapping("/{id}")
     public ResponseEntity<String> deleteEnrollment(@PathVariable Long id){
         String response= enrollmentService.deleteEnrollment(id);
@@ -56,6 +62,7 @@ public class EnrollmentController {
         return ResponseEntity.ok(response);
     }
 
+    @Operation(summary = "Search enrollment by semester")
     @GetMapping("/{search}")
     public ResponseEntity<List<EnrollmentResponseDto>> searchBySemester(@RequestParam String semester, Pageable pageable){
         return ResponseEntity.ok(enrollmentService.searchBySemester(semester, pageable));

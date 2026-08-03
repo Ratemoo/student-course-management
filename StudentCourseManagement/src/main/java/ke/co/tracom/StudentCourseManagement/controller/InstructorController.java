@@ -1,5 +1,6 @@
 package ke.co.tracom.StudentCourseManagement.controller;
 
+import io.swagger.v3.oas.annotations.Operation;
 import ke.co.tracom.StudentCourseManagement.dto.InstructorRequestDto;
 import ke.co.tracom.StudentCourseManagement.dto.InstructorResponseDto;
 import ke.co.tracom.StudentCourseManagement.service.InstructorService;
@@ -19,32 +20,43 @@ public class InstructorController {
     public InstructorController(InstructorService instructorService){
         this.instructorService=instructorService;
     }
+
+    @Operation(summary = "Retrieve all instructors")
     @GetMapping
     public ResponseEntity<Page<InstructorResponseDto>> getInstructors(Pageable pageable){
         Page<InstructorResponseDto> instructors= instructorService.getInstructors(pageable);
         return ResponseEntity.ok(instructors);
     }
+
+    @Operation(summary = "Retrieve an instructor by their id")
     @GetMapping("/{id}")
     public ResponseEntity<InstructorResponseDto> getInstructorById(@PathVariable Long id){
         InstructorResponseDto instructor=instructorService.getInstructorById(id);
         return ResponseEntity.ok(instructor);
     }
+
+    @Operation(summary = "Create a new instructor")
     @PostMapping
     public ResponseEntity<InstructorResponseDto> createInstructor(@RequestBody InstructorRequestDto dto){
         InstructorResponseDto response= instructorService.createInstructor(dto);
         return ResponseEntity.status(HttpStatus.CREATED)
                 .body(response);
     }
+
+    @Operation(summary = "Update an instructor by their id")
     @PutMapping("/{id}")
     public ResponseEntity<InstructorResponseDto> updateInstructor(@PathVariable Long id, @RequestBody InstructorRequestDto dto){
         InstructorResponseDto updatedInstructor= instructorService.updateInstructor(id, dto);
         return ResponseEntity.ok(updatedInstructor);
     }
+
+    @Operation(summary = "Delete an instructor by their id")
     @DeleteMapping("/{id}")
     public ResponseEntity<String> deleteInstructor(@PathVariable Long id){
         return ResponseEntity.ok(instructorService.deleteInstructor(id));
     }
 
+    @Operation(summary = "Search an instructor by their first or last name")
     @GetMapping("/{search}")
     public ResponseEntity<List<InstructorResponseDto>> searchInstructors(@RequestParam String name, Pageable pageable){
         return ResponseEntity.ok(instructorService.searchInstructors(name, pageable));
