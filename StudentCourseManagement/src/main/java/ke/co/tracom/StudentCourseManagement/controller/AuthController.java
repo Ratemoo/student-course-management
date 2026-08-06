@@ -5,7 +5,9 @@ import io.swagger.v3.oas.annotations.Parameter;
 import jakarta.validation.Valid;
 import ke.co.tracom.StudentCourseManagement.dto.AuthResponse;
 import ke.co.tracom.StudentCourseManagement.dto.LoginRequest;
+import ke.co.tracom.StudentCourseManagement.dto.RegisterRequest;
 import ke.co.tracom.StudentCourseManagement.service.AuthenticationService;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
@@ -25,4 +27,14 @@ public class AuthController {
 
         return authenticationService.login(request);
     }
+
+    @Operation(summary = "Register details")
+    @PostMapping("/register")
+    public ResponseEntity<String> register(
+            @Parameter(description = "Register credentials") @Valid @RequestBody RegisterRequest request){
+               authenticationService.register(request);
+
+               return ResponseEntity.ok("User successfully created");
+    }
+
 }
