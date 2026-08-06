@@ -1,5 +1,10 @@
 package ke.co.tracom.StudentCourseManagement.dto;
 
+import lombok.AllArgsConstructor;
+import lombok.NoArgsConstructor;
+
+@AllArgsConstructor
+@NoArgsConstructor
 public class AuthResponse {
 
     private String token;

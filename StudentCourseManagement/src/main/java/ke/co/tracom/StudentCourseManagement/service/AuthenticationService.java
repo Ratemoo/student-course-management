@@ -4,7 +4,7 @@ import ke.co.tracom.StudentCourseManagement.dto.AuthResponse;
 import ke.co.tracom.StudentCourseManagement.dto.LoginRequest;
 import ke.co.tracom.StudentCourseManagement.dto.RegisterRequest;
 import ke.co.tracom.StudentCourseManagement.entity.AppUser;
-import ke.co.tracom.StudentCourseManagement.repository.UserRepository;
+import ke.co.tracom.StudentCourseManagement.repository.AppUserRepository;
 import ke.co.tracom.StudentCourseManagement.security.JwtService;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
@@ -19,16 +19,16 @@ public class AuthenticationService {
     private final AuthenticationManager authenticationManager;
     private final JwtService jwtService;
     private final PasswordEncoder passwordEncoder;
-    private final UserRepository userRepository;
+    private final AppUserRepository appUserRepository;
 
     public AuthenticationService(AuthenticationManager authenticationManager,
                                  JwtService jwtService,
                                  PasswordEncoder passwordEncoder,
-                                 UserRepository userRepository) {
+                                 AppUserRepository appUserRepository) {
         this.authenticationManager = authenticationManager;
         this.jwtService = jwtService;
         this.passwordEncoder=passwordEncoder;
-        this.userRepository=userRepository;
+        this.appUserRepository = appUserRepository;
     }
 
     public AuthResponse login(LoginRequest request) {
@@ -51,7 +51,7 @@ public class AuthenticationService {
 
     public void register(RegisterRequest request) {
 
-        if (userRepository.findByUsername(request.getUsername()).isPresent()) {
+        if (appUserRepository.findByUsername(request.getUsername()).isPresent()) {
             throw new RuntimeException("Username already exists");
         }
 
@@ -61,6 +61,6 @@ public class AuthenticationService {
                 .role(request.getRole())
                 .build();
 
-        userRepository.save(user);
+        appUserRepository.save(user);
     }
 }

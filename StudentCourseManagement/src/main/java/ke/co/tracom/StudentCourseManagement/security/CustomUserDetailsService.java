@@ -1,7 +1,7 @@
 package ke.co.tracom.StudentCourseManagement.security;
 
 import ke.co.tracom.StudentCourseManagement.entity.AppUser;
-import ke.co.tracom.StudentCourseManagement.repository.UserRepository;
+import ke.co.tracom.StudentCourseManagement.repository.AppUserRepository;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.userdetails.User;
 import org.springframework.security.core.userdetails.UserDetails;
@@ -14,14 +14,14 @@ import java.util.List;
 @Service
 public class CustomUserDetailsService implements UserDetailsService {
 
-    private final UserRepository userRepository;
+    private final AppUserRepository userRepository;
 
-    public CustomUserDetailsService(UserRepository userRepository){
+    public CustomUserDetailsService(AppUserRepository userRepository){
         this.userRepository=userRepository;
     }
 
     @Override
-    public UserDetails loadbyUsername(String username) throws UsernameNotFoundException{
+    public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException{
         AppUser user= userRepository.findByUsername(username)
                 .orElseThrow(()-> new UsernameNotFoundException("User not found"));
 

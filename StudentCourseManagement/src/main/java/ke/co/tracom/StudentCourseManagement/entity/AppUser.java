@@ -18,7 +18,9 @@ public class AppUser {
     @Column(unique = true)
     private String username;
     private String password;
-    private String role;
+
+    @Enumerated(EnumType.STRING)
+    private Role role;
 
 //    Getters
     public Long getId(){
@@ -30,7 +32,7 @@ public class AppUser {
     public String getPassword(){
         return password;
     }
-    public String getRole(){
+    public Role getRole(){
         return role;
     }
 
@@ -44,7 +46,7 @@ public class AppUser {
     public void setPassword(String password){
         this.password=password;
     }
-    public void setRole(String role){
+    public void setRole(Role role){
         this.role=role;
     }
 
