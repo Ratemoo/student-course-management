@@ -11,6 +11,7 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -69,5 +70,12 @@ public class StudentController {
     public ResponseEntity<List<StudentResponseDto>> searchStudents(@Parameter(description = "Student's name")
                                                                        @RequestParam String name, Pageable pageable){
         return ResponseEntity.ok(studentService.searchstudents(name, pageable));
+    }
+
+    @Operation(summary = "Get individual details")
+    @GetMapping("/me")
+    public String me(Authentication authentication){
+
+        return authentication.getName();
     }
 }

@@ -20,10 +20,9 @@ public class Student {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @NotBlank(message = "First name is required")
-    private String firstName;
-    @NotBlank(message = "Last name is required")
-    private String lastName;
+    @OneToOne
+    @JoinColumn(name = "user_id")
+    private AppUser user;
     @NotBlank(message = "Registration number name is required")
     private String regNo;
     @OneToMany(mappedBy = "student")
@@ -34,8 +33,6 @@ public class Student {
 
     public Student(Long id, String firstName, String lastName, String regNo){
         this.id=id;
-        this.firstName=firstName;
-        this.lastName=lastName;
         this.regNo=regNo;
     }
 
@@ -44,14 +41,9 @@ public class Student {
         return id;
     }
 
-    public String getFirstName(){
-        return firstName;
+    public AppUser getUser(){
+        return user;
     }
-
-    public String getLastName(){
-        return lastName;
-    }
-
     public String getRegNo(){
         return regNo;
     }
@@ -65,14 +57,9 @@ public class Student {
         this.id=id;
     }
 
-    public void setFirstName(String firstName){
-        this.firstName=firstName;
+    public void setUser(AppUser user){
+        this.user=user;
     }
-
-    public void setLastName(String lastName){
-        this.lastName=lastName;
-    }
-
     public void setRegNo(String regNo){
         this.regNo=regNo;
     }

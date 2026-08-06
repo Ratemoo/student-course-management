@@ -15,9 +15,17 @@ public class AppUser {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(unique = true)
+    @Column(unique = true,nullable = false)
     private String username;
+
+    @Column(nullable = false)
     private String password;
+
+    @Column(nullable = false)
+    private String firstName;
+
+    @Column(nullable = false)
+    private String lastName;
 
     @Enumerated(EnumType.STRING)
     private Role role;
@@ -32,6 +40,12 @@ public class AppUser {
     public String getPassword(){
         return password;
     }
+    public String getFirstName(){
+        return firstName;
+    }
+    public String getLastName(){
+        return lastName;
+    }
     public Role getRole(){
         return role;
     }
@@ -45,6 +59,12 @@ public class AppUser {
     }
     public void setPassword(String password){
         this.password=password;
+    }
+    public void setFirstName(String firstName){
+        this.firstName=firstName;
+    }
+    public void setLastName(String lastName){
+        this.lastName=lastName;
     }
     public void setRole(Role role){
         this.role=role;
