@@ -2,7 +2,7 @@ package ke.co.tracom.StudentCourseManagement.dto;
 
 import jakarta.validation.constraints.NotBlank;
 
-public class LoginRequestDto {
+public class LoginRequest {
     @NotBlank
     private String username;
 
