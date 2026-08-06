@@ -56,6 +56,10 @@ public class Student {
         return regNo;
     }
 
+    public List<Enrollment> getEnrollments(){
+        return enrollments;
+    }
+
     // Setters
     public void setId(Long id){
         this.id=id;
@@ -71,6 +75,10 @@ public class Student {
 
     public void setRegNo(String regNo){
         this.regNo=regNo;
+    }
+
+    public void setEnrollments(List<Enrollment> enrollments){
+        this.enrollments=enrollments;
     }
 
 }
