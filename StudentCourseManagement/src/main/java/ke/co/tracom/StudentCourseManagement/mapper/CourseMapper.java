@@ -6,29 +6,37 @@ import ke.co.tracom.StudentCourseManagement.entity.Course;
 
 public class CourseMapper {
 
-    public static Course toEntity(CourseRequestDto dto){
+    public static Course toEntity(CourseRequestDto dto) {
+
         Course course = new Course();
 
-        dto.setCourseCode(dto.getCourseCode());
-        dto.setCourseName(dto.getCourseName());
-        dto.setCreditHours(dto.getCreditHours());
-        dto.setInstructorId(dto.getInstructorId());
+        course.setCourseCode(dto.getCourseCode());
+        course.setCourseName(dto.getCourseName());
+        course.setCreditHours(dto.getCreditHours());
 
         return course;
     }
 
-    public static CourseResponseDto toResponseDto(Course course){
-        CourseResponseDto dto= new CourseResponseDto();
+
+    public static CourseResponseDto toResponseDto(Course course) {
+
+        CourseResponseDto dto = new CourseResponseDto();
 
         dto.setId(course.getId());
         dto.setCourseCode(course.getCourseCode());
         dto.setCourseName(course.getCourseName());
         dto.setCreditHours(course.getCreditHours());
-        dto.setInstructorName(course.getInstructor().getUser().getFirstName()
-                + " " +
-                course.getInstructor().getUser().getLastName());
+
+        if (course.getInstructor() != null
+                && course.getInstructor().getUser() != null) {
+
+            dto.setInstructorName(
+                    course.getInstructor().getUser().getFirstName()
+                            + " "
+                            + course.getInstructor().getUser().getLastName()
+            );
+        }
 
         return dto;
-
     }
 }

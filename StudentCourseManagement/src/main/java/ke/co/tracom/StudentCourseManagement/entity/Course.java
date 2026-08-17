@@ -11,6 +11,7 @@ import java.util.List;
 @Entity
 @Table(name = "courses")
 public class Course {
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
@@ -21,8 +22,8 @@ public class Course {
     @NotBlank(message = "Course name is required")
     private String courseName;
 
-    @NotNull
-    @Min(1)
+    @NotNull(message = "Credit hours are required")
+    @Min(value = 1, message = "Credit hours must be at least 1")
     private Integer creditHours;
 
     @ManyToOne
@@ -32,53 +33,61 @@ public class Course {
     @OneToMany(mappedBy = "course")
     private List<Enrollment> enrollments = new ArrayList<>();
 
-//    Getters
-    public Long getId(){
+
+    // =========================
+    // Getters
+    // =========================
+
+    public Long getId() {
         return id;
     }
 
-    public String getCourseCode(){
+    public String getCourseCode() {
         return courseCode;
     }
 
-    public String getCourseName(){
+    public String getCourseName() {
         return courseName;
     }
 
-    public int getCreditHours(){
+    public Integer getCreditHours() {
         return creditHours;
     }
 
-    public Instructor getInstructor(){
+    public Instructor getInstructor() {
         return instructor;
     }
 
-    public List<Enrollment> getEnrollments(){
+    public List<Enrollment> getEnrollments() {
         return enrollments;
     }
 
-//    Setters
-    public void setId(Long id){
-        this.id=id;
+
+    // =========================
+    // Setters
+    // =========================
+
+    public void setId(Long id) {
+        this.id = id;
     }
 
-    public void setCourseCode(String courseCode){
-        this.courseCode=courseCode;
+    public void setCourseCode(String courseCode) {
+        this.courseCode = courseCode;
     }
 
-    public void setCourseName(String courseName){
-        this.courseName=courseName;
+    public void setCourseName(String courseName) {
+        this.courseName = courseName;
     }
 
-    public void setCreditHrs(int creditHours){
-        this.creditHours=creditHours;
+    public void setCreditHours(Integer creditHours) {
+        this.creditHours = creditHours;
     }
 
-    public void setInstructor(Instructor instructor){
-        this.instructor=instructor;
+    public void setInstructor(Instructor instructor) {
+        this.instructor = instructor;
     }
 
-    public void setEnrollments(List<Enrollment> enrollments){
-        this.enrollments=enrollments;
+    public void setEnrollments(List<Enrollment> enrollments) {
+        this.enrollments = enrollments;
     }
 }

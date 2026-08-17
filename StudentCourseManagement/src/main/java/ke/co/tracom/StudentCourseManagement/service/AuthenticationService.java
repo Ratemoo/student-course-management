@@ -9,9 +9,12 @@ import ke.co.tracom.StudentCourseManagement.repository.AppUserRepository;
 import ke.co.tracom.StudentCourseManagement.security.JwtService;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
+import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.userdetails.User;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
+
+import java.util.Collections;
 
 @Service
 public class AuthenticationService {
@@ -50,7 +53,7 @@ public class AuthenticationService {
                 .firstName(request.getFirstName())
                 .lastName(request.getLastName())
 
-                // Students are automatically assigned STUDENT
+                // Every public registration is automatically a STUDENT
                 .role(Role.STUDENT)
 
                 .build();
@@ -62,7 +65,11 @@ public class AuthenticationService {
                 new User(
                         savedUser.getUsername(),
                         savedUser.getPassword(),
-                        java.util.Collections.emptyList()
+                        Collections.singletonList(
+                                new SimpleGrantedAuthority(
+                                        "ROLE_" + savedUser.getRole().name()
+                                )
+                        )
                 )
         );
 
@@ -91,7 +98,11 @@ public class AuthenticationService {
                 new User(
                         user.getUsername(),
                         user.getPassword(),
-                        java.util.Collections.emptyList()
+                        Collections.singletonList(
+                                new SimpleGrantedAuthority(
+                                        "ROLE_" + user.getRole().name()
+                                )
+                        )
                 )
         );
 
