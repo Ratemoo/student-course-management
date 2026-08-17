@@ -20,7 +20,6 @@ public class SecurityConfig {
     private final JwtAuthenticationFilter jwtAuthenticationFilter;
     private final UserDetailsService userDetailsService;
 
-
     public SecurityConfig(
             JwtAuthenticationFilter jwtAuthenticationFilter,
             UserDetailsService userDetailsService
@@ -28,7 +27,6 @@ public class SecurityConfig {
         this.jwtAuthenticationFilter = jwtAuthenticationFilter;
         this.userDetailsService = userDetailsService;
     }
-
 
     @Bean
     public SecurityFilterChain securityFilterChain(
@@ -59,6 +57,14 @@ public class SecurityConfig {
                                 "/v3/api-docs/**"
                         ).permitAll()
 
+                        // ADMIN only
+                        .requestMatchers("/admin/**")
+                        .hasRole("ADMIN")
+
+                        // INSTRUCTOR only
+                        .requestMatchers("/instructors/**")
+                        .hasRole("INSTRUCTOR")
+
                         // Everything else requires authentication
                         .anyRequest().authenticated()
                 )
@@ -75,7 +81,6 @@ public class SecurityConfig {
         return http.build();
     }
 
-
     @Bean
     public AuthenticationProvider authenticationProvider() {
 
@@ -87,7 +92,6 @@ public class SecurityConfig {
         return provider;
     }
 
-
     @Bean
     public AuthenticationManager authenticationManager(
             AuthenticationConfiguration configuration
@@ -95,7 +99,6 @@ public class SecurityConfig {
 
         return configuration.getAuthenticationManager();
     }
-
 
     @Bean
     public PasswordEncoder passwordEncoder() {

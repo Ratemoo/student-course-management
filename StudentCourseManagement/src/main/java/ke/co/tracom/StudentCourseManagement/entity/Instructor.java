@@ -1,73 +1,58 @@
 package ke.co.tracom.StudentCourseManagement.entity;
 
 import jakarta.persistence.*;
-import jakarta.validation.Valid;
-import jakarta.validation.constraints.Email;
-import jakarta.validation.constraints.NotBlank;
-
-import java.util.List;
 
 @Entity
 @Table(name = "instructors")
 public class Instructor {
 
     @Id
-    @GeneratedValue(strategy= GenerationType.IDENTITY)
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @NotBlank(message = "First name is required")
-    private String firstName;
+    @OneToOne
+    @JoinColumn(name = "user_id", nullable = false, unique = true)
+    private AppUser user;
 
-    @NotBlank(message = "Second name is required")
-    private String lastName;
+    @Column(unique = true, nullable = false)
+    private String staffNo;
 
-    @Email
-    @NotBlank(message = "Email is required")
-    private String email;
+    // Constructors
 
-    @OneToMany(mappedBy = "instructor")
-    private List<Course> courses;
+    public Instructor() {
+    }
 
-    //getters
-    public Long getId(){
+    public Instructor(Long id, AppUser user, String staffNo) {
+        this.id = id;
+        this.user = user;
+        this.staffNo = staffNo;
+    }
+
+    // Getters
+
+    public Long getId() {
         return id;
     }
 
-    public String getFirstName(){
-        return firstName;
+    public AppUser getUser() {
+        return user;
     }
 
-    public String getLastName(){
-        return lastName;
+    public String getStaffNo() {
+        return staffNo;
     }
 
-    public String getEmail(){
-        return email;
+    // Setters
+
+    public void setId(Long id) {
+        this.id = id;
     }
 
-    public List<Course> getCourses(){
-        return courses;
+    public void setUser(AppUser user) {
+        this.user = user;
     }
 
-//    Setters
-    public void setId(Long id){
-        this.id=id;
-    }
-
-    public void setFirstName(String firstName){
-        this.firstName=firstName;
-    }
-
-    public void setLastName(String lastName){
-        this.lastName=lastName;
-    }
-
-    public void setEmail(String email){
-        this.email=email;
-    }
-
-    public void setCourses(List<Course> courses){
-        this.courses=courses;
+    public void setStaffNo(String staffNo) {
+        this.staffNo = staffNo;
     }
 }
-
