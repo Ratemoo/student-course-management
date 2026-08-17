@@ -5,46 +5,64 @@ import io.swagger.v3.oas.annotations.media.Schema;
 @Schema(description = "Instructor Response")
 public class InstructorResponseDto {
 
-    @Schema(description = "Instructor id", example = "1")
+    @Schema(example = "1")
     private Long id;
-    @Schema(description = "Instructor's first name", example="Moses")
-    private String firstName;
-    @Schema(description = "Instructor's last name", example = "Omondi")
-    private String lastName;
-    @Schema(description = "Instructor's email", example = "mosesomondi@gmail.com")
-    private String email;
 
-//  Getters
-    public Long getId(){
+    @Schema(example = "STAFF-001")
+    private String staffNo;
+
+    @Schema(example = "John")
+    private String firstName;
+
+    @Schema(example = "Doe")
+    private String lastName;
+
+    @Schema(example = "john.doe")
+    private String username;
+
+
+    // Getters
+
+    public Long getId() {
         return id;
     }
 
-    public String getFirstName(){
+    public String getStaffNo() {
+        return staffNo;
+    }
+
+    public String getFirstName() {
         return firstName;
     }
 
-    public String getLastName(){
+    public String getLastName() {
         return lastName;
     }
 
-    public String getEmail(){
-        return email;
+    public String getUsername() {
+        return username;
     }
 
-//    Setters
-    public void setId(Long id){
-        this.id=id;
+
+    // Setters
+
+    public void setId(Long id) {
+        this.id = id;
     }
 
-    public void setFirstName(String firstName){
-        this.firstName=firstName;
+    public void setStaffNo(String staffNo) {
+        this.staffNo = staffNo;
     }
 
-    public void setLastName(String lastName){
-        this.lastName=lastName;
+    public void setFirstName(String firstName) {
+        this.firstName = firstName;
     }
 
-    public void setEmail(String email){
-        this.email=email;
+    public void setLastName(String lastName) {
+        this.lastName = lastName;
+    }
+
+    public void setUsername(String username) {
+        this.username = username;
     }
 }

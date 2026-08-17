@@ -24,9 +24,9 @@ public class CourseMapper {
         dto.setCourseCode(course.getCourseCode());
         dto.setCourseName(course.getCourseName());
         dto.setCreditHours(course.getCreditHours());
-        dto.setInstructorName(course.getInstructor().getFirstName()
+        dto.setInstructorName(course.getInstructor().getUser().getFirstName()
                 + " " +
-                course.getInstructor().getLastName());
+                course.getInstructor().getUser().getLastName());
 
         return dto;
 

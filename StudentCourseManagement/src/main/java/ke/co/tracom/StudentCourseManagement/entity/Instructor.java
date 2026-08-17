@@ -1,9 +1,14 @@
 package ke.co.tracom.StudentCourseManagement.entity;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.NotBlank;
+import lombok.AllArgsConstructor;
+import lombok.NoArgsConstructor;
 
 @Entity
 @Table(name = "instructors")
+@NoArgsConstructor
+@AllArgsConstructor
 public class Instructor {
 
     @Id
@@ -14,19 +19,10 @@ public class Instructor {
     @JoinColumn(name = "user_id", nullable = false, unique = true)
     private AppUser user;
 
+    @NotBlank(message = "Staff number is required")
     @Column(unique = true, nullable = false)
     private String staffNo;
 
-    // Constructors
-
-    public Instructor() {
-    }
-
-    public Instructor(Long id, AppUser user, String staffNo) {
-        this.id = id;
-        this.user = user;
-        this.staffNo = staffNo;
-    }
 
     // Getters
 
@@ -41,6 +37,7 @@ public class Instructor {
     public String getStaffNo() {
         return staffNo;
     }
+
 
     // Setters
 

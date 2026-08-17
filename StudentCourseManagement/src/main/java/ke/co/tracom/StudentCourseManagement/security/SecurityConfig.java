@@ -2,6 +2,7 @@ package ke.co.tracom.StudentCourseManagement.security;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.http.HttpMethod;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.AuthenticationProvider;
 import org.springframework.security.authentication.dao.DaoAuthenticationProvider;
@@ -34,8 +35,7 @@ public class SecurityConfig {
     ) throws Exception {
 
         http
-
-                // Disable CSRF because this is a REST API
+                // REST API — disable CSRF
                 .csrf(csrf -> csrf.disable())
 
                 // JWT authentication is stateless
@@ -57,13 +57,62 @@ public class SecurityConfig {
                                 "/v3/api-docs/**"
                         ).permitAll()
 
-                        // ADMIN only
-                        .requestMatchers("/admin/**")
-                        .hasRole("ADMIN")
+                        // Only ADMIN can create instructors
+                        .requestMatchers(
+                                HttpMethod.POST,
+                                "/instructors/**"
+                        ).hasRole("ADMIN")
 
-                        // INSTRUCTOR only
-                        .requestMatchers("/instructors/**")
-                        .hasRole("INSTRUCTOR")
+                        // Only ADMIN can update instructors
+                        .requestMatchers(
+                                HttpMethod.PUT,
+                                "/instructors/**"
+                        ).hasRole("ADMIN")
+
+                        // Only ADMIN can delete instructors
+                        .requestMatchers(
+                                HttpMethod.DELETE,
+                                "/instructors/**"
+                        ).hasRole("ADMIN")
+
+                        // All authenticated roles can view instructors
+                        .requestMatchers(
+                                HttpMethod.GET,
+                                "/instructors/**"
+                        ).hasAnyRole(
+                                "ADMIN",
+                                "INSTRUCTOR",
+                                "STUDENT"
+                        )
+
+                        // Only ADMIN can create students
+                        .requestMatchers(
+                                HttpMethod.POST,
+                                "/students/**"
+                        ).hasRole("ADMIN")
+
+                        // Only ADMIN can update students
+                        .requestMatchers(
+                                HttpMethod.PUT,
+                                "/students/**"
+                        ).hasRole("ADMIN")
+
+                        // Only ADMIN can delete students
+                        .requestMatchers(
+                                HttpMethod.DELETE,
+                                "/students/**"
+                        ).hasRole("ADMIN")
+
+                        // All authenticated roles can view students
+                        .requestMatchers(
+                                HttpMethod.GET,
+                                "/students/**"
+                        ).hasAnyRole(
+                                "ADMIN",
+                                "INSTRUCTOR",
+                                "STUDENT"
+                        )
+
 
                         // Everything else requires authentication
                         .anyRequest().authenticated()
@@ -72,7 +121,7 @@ public class SecurityConfig {
                 // Authentication provider
                 .authenticationProvider(authenticationProvider())
 
-                // JWT filter runs before Spring's username/password filter
+                // JWT filter
                 .addFilterBefore(
                         jwtAuthenticationFilter,
                         UsernamePasswordAuthenticationFilter.class
@@ -80,6 +129,7 @@ public class SecurityConfig {
 
         return http.build();
     }
+
 
     @Bean
     public AuthenticationProvider authenticationProvider() {
@@ -92,6 +142,7 @@ public class SecurityConfig {
         return provider;
     }
 
+
     @Bean
     public AuthenticationManager authenticationManager(
             AuthenticationConfiguration configuration
@@ -99,6 +150,7 @@ public class SecurityConfig {
 
         return configuration.getAuthenticationManager();
     }
+
 
     @Bean
     public PasswordEncoder passwordEncoder() {
