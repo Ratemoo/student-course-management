@@ -19,16 +19,12 @@ public class StudentService {
 
     private final StudentRepository studentRepository;
     private final AppUserRepository appUserRepository;
-    private final StudentMapper studentMapper;
 
     public StudentService(StudentRepository studentRepository,
-                          AppUserRepository appUserRepository,
-                          StudentMapper studentMapper) {
+                          AppUserRepository appUserRepository) {
         this.studentRepository = studentRepository;
         this.appUserRepository = appUserRepository;
-        this.studentMapper = studentMapper;
     }
-
 
     public StudentResponseDto createStudent(StudentRequestDto dto) {
 
@@ -37,21 +33,20 @@ public class StudentService {
                         new ResourceNotFoundException("User not found"));
 
         Student student = new Student();
+
         student.setRegNo(dto.getRegNo());
         student.setUser(user);
 
         Student savedStudent = studentRepository.save(student);
 
-        return studentMapper.toResponseDto(savedStudent);
+        return StudentMapper.toResponseDto(savedStudent);
     }
-
 
     public Page<StudentResponseDto> getStudents(Pageable pageable) {
 
         return studentRepository.findAll(pageable)
-                .map(studentMapper::toResponseDto);
+                .map(StudentMapper::toResponseDto);
     }
-
 
     public StudentResponseDto getStudent(Long id) {
 
@@ -59,10 +54,8 @@ public class StudentService {
                 .orElseThrow(() ->
                         new ResourceNotFoundException("Student not found"));
 
-        return studentMapper.toResponseDto(student);
+        return StudentMapper.toResponseDto(student);
     }
-
-
 
     public StudentResponseDto updateStudent(Long id,
                                             StudentRequestDto dto) {
@@ -80,9 +73,8 @@ public class StudentService {
 
         Student updatedStudent = studentRepository.save(student);
 
-        return studentMapper.toResponseDto(updatedStudent);
+        return StudentMapper.toResponseDto(updatedStudent);
     }
-
 
     public String deleteStudent(Long id) {
 
@@ -95,7 +87,6 @@ public class StudentService {
         return "Student deleted successfully.";
     }
 
-
     public List<StudentResponseDto> searchStudents(String name,
                                                    Pageable pageable) {
 
@@ -106,7 +97,7 @@ public class StudentService {
                         pageable
                 )
                 .stream()
-                .map(studentMapper::toResponseDto)
+                .map(StudentMapper::toResponseDto)
                 .toList();
     }
 }
