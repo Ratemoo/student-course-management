@@ -100,6 +100,11 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
             // Request continues without authentication.
         }
 
+        System.out.println(
+                "AUTH: " +
+                        SecurityContextHolder.getContext().getAuthentication()
+        );
+
 
         filterChain.doFilter(request, response);
     }

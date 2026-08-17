@@ -7,7 +7,9 @@ import ke.co.tracom.StudentCourseManagement.dto.StudentRequestDto;
 import ke.co.tracom.StudentCourseManagement.dto.StudentResponseDto;
 import ke.co.tracom.StudentCourseManagement.service.StudentService;
 import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.Authentication;
@@ -26,15 +28,29 @@ public class StudentController {
         this.studentService = studentService;
     }
 
-    @Operation(summary = "Retrieve all students")
     @GetMapping
     @PreAuthorize("hasAnyRole('ADMIN', 'INSTRUCTOR')")
-    public ResponseEntity<Page<StudentResponseDto>> getStudents(Pageable pageable) {
+    public ResponseEntity<Page<StudentResponseDto>> getStudents(
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "10") int size,
+            @RequestParam(defaultValue = "id") String sortBy,
+            @RequestParam(defaultValue = "asc") String direction
+    ) {
 
-        Page<StudentResponseDto> students =
-                studentService.getStudents(pageable);
+        Sort.Direction sortDirection =
+                direction.equalsIgnoreCase("desc")
+                        ? Sort.Direction.DESC
+                        : Sort.Direction.ASC;
 
-        return ResponseEntity.ok(students);
+        Pageable pageable = PageRequest.of(
+                page,
+                size,
+                Sort.by(sortDirection, sortBy)
+        );
+
+        return ResponseEntity.ok(
+                studentService.getStudents(pageable)
+        );
     }
 
     @Operation(summary = "Retrieve a student by their id")
@@ -90,13 +106,26 @@ public class StudentController {
         );
     }
 
-    @Operation(summary = "Search a student by their first or last name")
     @GetMapping("/search")
     @PreAuthorize("hasAnyRole('ADMIN', 'INSTRUCTOR')")
     public ResponseEntity<List<StudentResponseDto>> searchStudents(
-            @Parameter(description = "Student's name")
             @RequestParam String name,
-            Pageable pageable) {
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "10") int size,
+            @RequestParam(defaultValue = "id") String sortBy,
+            @RequestParam(defaultValue = "asc") String direction
+    ) {
+
+        Sort.Direction sortDirection =
+                direction.equalsIgnoreCase("desc")
+                        ? Sort.Direction.DESC
+                        : Sort.Direction.ASC;
+
+        Pageable pageable = PageRequest.of(
+                page,
+                size,
+                Sort.by(sortDirection, sortBy)
+        );
 
         return ResponseEntity.ok(
                 studentService.searchStudents(name, pageable)
