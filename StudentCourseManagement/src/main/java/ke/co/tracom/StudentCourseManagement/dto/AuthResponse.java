@@ -9,13 +9,15 @@ public class AuthResponse {
 
     private String token;
 
-//    Getters
-    public String getToken(){
+    // Getter
+
+    public String getToken() {
         return token;
     }
 
-//    Setters
-    public void setToken(String token){
-        this.token=token;
+    // Setter
+
+    public void setToken(String token) {
+        this.token = token;
     }
 }

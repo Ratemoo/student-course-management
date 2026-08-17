@@ -20,21 +20,23 @@ public class AuthController {
         this.authenticationService = authenticationService;
     }
 
-    @Operation(summary = "Login details")
+    @Operation(summary = "Register a new student")
+    @PostMapping("/register")
+    public ResponseEntity<AuthResponse> register(
+            @Parameter(description = "Student registration details")
+            @Valid @RequestBody RegisterRequest request) {
+
+        AuthResponse response = authenticationService.register(request);
+
+        return ResponseEntity.ok(response);
+    }
+
+    @Operation(summary = "Login")
     @PostMapping("/login")
     public AuthResponse login(
-            @Parameter(description = "Login credentials")@Valid @RequestBody LoginRequest request) {
+            @Parameter(description = "Login credentials")
+            @Valid @RequestBody LoginRequest request) {
 
         return authenticationService.login(request);
     }
-
-    @Operation(summary = "Register details")
-    @PostMapping("/register")
-    public ResponseEntity<String> register(
-            @Parameter(description = "Register credentials") @Valid @RequestBody RegisterRequest request){
-               authenticationService.register(request);
-
-               return ResponseEntity.ok("User successfully created");
-    }
-
 }

@@ -4,6 +4,7 @@ import ke.co.tracom.StudentCourseManagement.dto.AuthResponse;
 import ke.co.tracom.StudentCourseManagement.dto.LoginRequest;
 import ke.co.tracom.StudentCourseManagement.dto.RegisterRequest;
 import ke.co.tracom.StudentCourseManagement.entity.AppUser;
+import ke.co.tracom.StudentCourseManagement.entity.Role;
 import ke.co.tracom.StudentCourseManagement.repository.AppUserRepository;
 import ke.co.tracom.StudentCourseManagement.security.JwtService;
 import org.springframework.security.authentication.AuthenticationManager;
@@ -36,7 +37,7 @@ public class AuthenticationService {
         AppUser user = AppUser.builder()
                 .username(request.getUsername())
                 .password(passwordEncoder.encode(request.getPassword()))
-                .role(request.getRole())
+                .role(Role.STUDENT)
                 .firstName(request.getFirstName())
                 .lastName(request.getLastName())
                 .build();

@@ -1,59 +1,54 @@
 package ke.co.tracom.StudentCourseManagement.dto;
 
 import jakarta.validation.constraints.NotBlank;
-import ke.co.tracom.StudentCourseManagement.entity.Role;
 
 public class RegisterRequest {
-    @NotBlank
-    private  String username;
 
-    @NotBlank
+    @NotBlank(message = "Username is required")
+    private String username;
+
+    @NotBlank(message = "Password is required")
     private String password;
 
-    @NotBlank
-    private Role role;
-
-    @NotBlank
+    @NotBlank(message = "First name is required")
     private String firstName;
 
-    @NotBlank
+    @NotBlank(message = "Last name is required")
     private String lastName;
 
-//    Getters
-    public String getUsername(){
+    // Getters
+
+    public String getUsername() {
         return username;
     }
 
-    public String getPassword(){
+    public String getPassword() {
         return password;
     }
-    public Role getRole(){
-        return role;
-    }
 
-    public String getFirstName(){
+    public String getFirstName() {
         return firstName;
     }
 
-    public String getLastName(){
+    public String getLastName() {
         return lastName;
     }
 
-//    Setters
-    public void setUsername(String username){
-        this.username=username;
-    }
-    public void setPassword(String password){
-        this.password=password;
-    }
-    public void setRole(Role role){
-        this.role=role;
-    }
-    public void setFirstName(String firstName){
-        this.firstName=firstName;
-    }
-    public void setLastName(String lastName){
-        this.lastName=lastName;
+    // Setters
+
+    public void setUsername(String username) {
+        this.username = username;
     }
 
+    public void setPassword(String password) {
+        this.password = password;
+    }
+
+    public void setFirstName(String firstName) {
+        this.firstName = firstName;
+    }
+
+    public void setLastName(String lastName) {
+        this.lastName = lastName;
+    }
 }
