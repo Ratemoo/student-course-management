@@ -16,21 +16,37 @@ public class CustomUserDetailsService implements UserDetailsService {
 
     private final AppUserRepository userRepository;
 
-    public CustomUserDetailsService(AppUserRepository userRepository){
-        this.userRepository=userRepository;
+
+    public CustomUserDetailsService(
+            AppUserRepository userRepository
+    ) {
+        this.userRepository = userRepository;
     }
 
+
     @Override
-    public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException{
-        AppUser user= userRepository.findByUsername(username)
-                .orElseThrow(()-> new UsernameNotFoundException("User not found"));
+    public UserDetails loadUserByUsername(String username)
+            throws UsernameNotFoundException {
+
+        AppUser user = userRepository
+                .findByUsername(username)
+                .orElseThrow(() ->
+                        new UsernameNotFoundException(
+                                "User not found: " + username
+                        )
+                );
+
 
         return User.builder()
                 .username(user.getUsername())
                 .password(user.getPassword())
-                .authorities(List.of(
-                        new SimpleGrantedAuthority("ROLE_" + user.getRole())
-                ))
+                .authorities(
+                        List.of(
+                                new SimpleGrantedAuthority(
+                                        "ROLE_" + user.getRole().name()
+                                )
+                        )
+                )
                 .build();
     }
 }

@@ -9,6 +9,7 @@ import ke.co.tracom.StudentCourseManagement.repository.AppUserRepository;
 import ke.co.tracom.StudentCourseManagement.security.JwtService;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
+import org.springframework.security.core.userdetails.User;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
@@ -19,6 +20,7 @@ public class AuthenticationService {
     private final AppUserRepository userRepository;
     private final PasswordEncoder passwordEncoder;
     private final JwtService jwtService;
+
 
     public AuthenticationService(
             AuthenticationManager authenticationManager,
@@ -32,22 +34,34 @@ public class AuthenticationService {
         this.jwtService = jwtService;
     }
 
+
     public AuthResponse register(RegisterRequest request) {
 
+        // Check if registration number already exists
+        if (userRepository.findByUsername(request.getRegNo()).isPresent()) {
+            throw new IllegalArgumentException(
+                    "A user with this registration number already exists"
+            );
+        }
+
         AppUser user = AppUser.builder()
-                .username(request.getUsername())
+                .username(request.getRegNo())
                 .password(passwordEncoder.encode(request.getPassword()))
-                .role(Role.STUDENT)
                 .firstName(request.getFirstName())
                 .lastName(request.getLastName())
+
+                // Students are automatically assigned STUDENT
+                .role(Role.STUDENT)
+
                 .build();
 
-        userRepository.save(user);
+        AppUser savedUser = userRepository.save(user);
+
 
         String token = jwtService.generateToken(
-                new org.springframework.security.core.userdetails.User(
-                        user.getUsername(),
-                        user.getPassword(),
+                new User(
+                        savedUser.getUsername(),
+                        savedUser.getPassword(),
                         java.util.Collections.emptyList()
                 )
         );
@@ -55,25 +69,32 @@ public class AuthenticationService {
         return new AuthResponse(token);
     }
 
+
     public AuthResponse login(LoginRequest request) {
 
         authenticationManager.authenticate(
                 new UsernamePasswordAuthenticationToken(
-                        request.getUsername(),
+                        request.getRegNo(),
                         request.getPassword()
                 )
         );
 
-        AppUser user = userRepository.findByUsername(request.getUsername())
-                .orElseThrow();
+
+        AppUser user = userRepository
+                .findByUsername(request.getRegNo())
+                .orElseThrow(() ->
+                        new RuntimeException("User not found")
+                );
+
 
         String token = jwtService.generateToken(
-                new org.springframework.security.core.userdetails.User(
+                new User(
                         user.getUsername(),
                         user.getPassword(),
                         java.util.Collections.emptyList()
                 )
         );
+
 
         return new AuthResponse(token);
     }

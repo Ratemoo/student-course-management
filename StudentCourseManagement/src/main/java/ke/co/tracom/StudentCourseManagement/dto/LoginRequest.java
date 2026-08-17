@@ -3,25 +3,32 @@ package ke.co.tracom.StudentCourseManagement.dto;
 import jakarta.validation.constraints.NotBlank;
 
 public class LoginRequest {
-    @NotBlank
-    private String username;
 
-    @NotBlank
+    @NotBlank(message = "Registration number is required")
+    private String regNo;
+
+    @NotBlank(message = "Password is required")
     private String password;
 
-//    Getters
-    public String getUsername(){
-        return username;
+
+    // Getters
+
+    public String getRegNo() {
+        return regNo;
     }
-    public String getPassword(){
+
+    public String getPassword() {
         return password;
     }
 
-//    Setters
-    public void setUsername(String username){
-        this.username=username;
+
+    // Setters
+
+    public void setRegNo(String regNo) {
+        this.regNo = regNo;
     }
-    public void setPassword(String password){
-        this.password=password;
+
+    public void setPassword(String password) {
+        this.password = password;
     }
 }

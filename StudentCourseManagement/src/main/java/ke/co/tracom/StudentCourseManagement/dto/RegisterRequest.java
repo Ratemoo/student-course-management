@@ -4,8 +4,8 @@ import jakarta.validation.constraints.NotBlank;
 
 public class RegisterRequest {
 
-    @NotBlank(message = "Username is required")
-    private String username;
+    @NotBlank(message = "Registration number is required")
+    private String regNo;
 
     @NotBlank(message = "Password is required")
     private String password;
@@ -18,8 +18,8 @@ public class RegisterRequest {
 
     // Getters
 
-    public String getUsername() {
-        return username;
+    public String getRegNo() {
+        return regNo;
     }
 
     public String getPassword() {
@@ -36,8 +36,8 @@ public class RegisterRequest {
 
     // Setters
 
-    public void setUsername(String username) {
-        this.username = username;
+    public void setRegNo(String regNo) {
+        this.regNo = regNo;
     }
 
     public void setPassword(String password) {
